@@ -23,7 +23,7 @@ scripts=(
   echo "- **Node.js:** $(node -v)"
   echo "- **OpenSSL:** $(node -p process.versions.openssl)"
   echo "- **Platform:** $(uname -sr), $(node -p 'require("os").cpus()[0].model')"
-  echo "- **Commit:** $(git rev-parse --short HEAD)$(git diff --quiet HEAD -- src || echo ' + uncommitted changes')"
+  echo "- **Commit:** $(git rev-parse --short HEAD)$([ -z "$(git status --porcelain -- src scripts package.json)" ] || echo ' + uncommitted changes')"
   echo
   echo "How to read it:"
   echo
@@ -55,4 +55,4 @@ scripts=(
   done
 } > "$out"
 
-echo "Wrote $out ($(grep -c '✔' "$out") checks passed, $(grep -c 'Exit code: `0`' "$out")/${#scripts[@]} scripts exited 0)"
+echo "Wrote $out ($(grep -c '^ *✔ ' "$out") checks passed, $(grep -c 'Exit code: `0`' "$out")/${#scripts[@]} scripts exited 0)"

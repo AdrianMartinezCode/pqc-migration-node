@@ -4,9 +4,10 @@
  * Use cases: signing auth tokens, webhooks, software releases, documents, certificates.
  *
  * Threat: Shor's algorithm forges RSA/ECDSA/EdDSA signatures. Unlike key exchange,
- * signatures are NOT vulnerable to "harvest now, decrypt later": a signature only needs
- * to resist forgery while it's being verified. BUT long-lived roots of trust (firmware,
- * code signing, CA roots, documents valid for decades) must migrate early.
+ * signatures are NOT vulnerable to "harvest now, decrypt later": recorded signatures don't
+ * reveal secrets. But a signature must resist forgery for as long as anyone relies on it, so
+ * anything verified for years (firmware, code signing, CA roots, signed documents) and the
+ * long-lived keys behind it must migrate early. Short-lived tokens can migrate later.
  *
  *   ML-DSA  (FIPS 204, ex-Dilithium): lattice based, fast, general-purpose default.
  *   SLH-DSA (FIPS 205, ex-SPHINCS+): hash based, conservative security assumptions,
@@ -100,10 +101,15 @@ table(rows);
 
 console.log(`
 Takeaways:
-  • ML-DSA speed is in RSA-2048 territory: signing is slower than ECDSA/Ed25519 (~thousands/s
-    per core in OpenSSL 3.5), verification is fast. Fine for tokens/webhooks; budget for it on hot paths.
+  • Speed depends heavily on the implementation. In OpenSSL 3.5 (this table), ML-DSA signing is in
+    RSA-2048 territory and well behind Ed25519. Optimised implementations do much better: Cloudflare
+    measured ML-DSA-44 signing ~5x slower than Ed25519 (RSA-2048: ~70x) and verifying ~2x FASTER
+    than Ed25519 (blog.cloudflare.com/pq-2024). Either way it's fine for tokens/webhooks.
   • ML-DSA-65 signatures are ~3.3 KB (vs 64 B for Ed25519): ~50x bigger. Public keys ~1.9 KB.
     This matters for JWTs in headers/cookies, certificate chains, and per-message signing.
-  • SLH-DSA: tiny keys (32 B) but 8–17 KB signatures and slow signing (esp. "s" variants).
+  • SLH-DSA: tiny keys (32 B) but 7.9–17 KB signatures at the 128-bit level (up to ~50 KB for the
+    256-bit sets) and slow signing (esp. "s" variants).
     Use it for firmware / release signing where you sign rarely and want hash-only assumptions.
-  • RSA public key shown as DER SPKI (Node has no raw RSA export); raw modulus is 256 B.`);
+  • Size notes: the RSA public key is shown as DER SPKI (294 B; Node has no raw RSA export, the
+    modulus itself is 256 B). The ECDSA signature is DER-encoded (~70–72 B, varies); JWS/JWT ES256
+    uses the fixed 64-byte r||s form instead.`);

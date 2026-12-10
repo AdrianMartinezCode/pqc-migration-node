@@ -56,21 +56,22 @@ for (const { kem } of kems) {
   ]);
   assert(timingSafeEqual(aliceSecret, bob.sharedSecret), `${kem.id}: both sides derive the same secret`);
   const eve = kem.generateKeyPair();
-  let eveSecret: Buffer;
-  try {
-    eveSecret = kem.decapsulate(eve.privateKey, bob.ciphertext);
-  } catch {
-    eveSecret = Buffer.alloc(32);
-  }
+  // No try/catch: decapsulating with the wrong key must not throw (implicit rejection, below).
+  const eveSecret = kem.decapsulate(eve.privateKey, bob.ciphertext);
   assert(!eveSecret.equals(bob.sharedSecret), `${kem.id}: a different private key gets a different (useless) secret`);
 }
 console.log(`
   Note: only the public key and the ciphertext travel over the network. An eavesdropper who records
   them can't compute the shared secret — unless the algorithm is broken (X25519 by a future quantum
-  computer). ML-KEM decapsulation with the wrong key returns a pseudo-random secret ("implicit
-  rejection") instead of an error, so it leaks nothing.`);
+  computer). ML-KEM decapsulation with the wrong key or a tampered ciphertext returns a
+  pseudo-random secret instead of an error ("implicit rejection", FIPS 203 Alg. 18): there is no
+  error oracle to probe, which is part of how ML-KEM achieves IND-CCA security. (It is not a
+  guarantee against timing or other side channels — that depends on the implementation.)`);
 
 section('Sizes and speed (what changes for your network & CPU)');
+console.log(`  Timed per call: encaps = parse the raw public key + encapsulate (realistic for TLS, where the
+  peer's key is new every connection); decaps = decapsulate with an already-loaded private key.
+  One run, single core, OpenSSL ${process.versions.openssl}: compare orders of magnitude, not exact numbers.\n`);
 const rows = kems.map(({ kem, quantumSafe }) => {
   const kp = kem.generateKeyPair();
   const enc = kem.encapsulate(kp.publicKey);

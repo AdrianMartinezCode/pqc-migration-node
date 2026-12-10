@@ -11,7 +11,7 @@ export const rawPublicKeySize = (key: KeyObject): number => {
   try {
     return key.export({ format: 'raw-public' } as never).length;
   } catch {
-    // RSA/EC have no "raw" form in Node: fall back to DER SPKI.
+    // RSA has no "raw" export in Node (EC and the PQ/EdDSA/X25519 keys do): fall back to DER SPKI.
     return key.export({ type: 'spki', format: 'der' }).length;
   }
 };

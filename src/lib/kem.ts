@@ -57,50 +57,51 @@ export const ML_KEM_768 = nodeKem('ML-KEM-768', 'ml-kem-768');
 export const ML_KEM_1024 = nodeKem('ML-KEM-1024', 'ml-kem-1024');
 
 /**
- * Hybrid KEM: X25519 + ML-KEM-768. Secure as long as EITHER component is secure.
+ * Hybrid KEM: X25519 + ML-KEM-768. The goal: stay secure if EITHER component holds.
  *
- * The combiner follows the idea of X-Wing (draft-connolly-cfrg-xwing-kem) and the TLS
- * X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem): hash both shared secrets together
- * with the classical ciphertext and public key, using SHA3-256.
+ * Combiner: SHA3-256(label || ss_PQ || ss_T || ct_PQ || ct_T || pk_PQ || pk_T), i.e. both shared
+ * secrets plus BOTH full ciphertexts and BOTH public keys. This is the conservative, "universal"
+ * style from draft-irtf-cfrg-hybrid-kems: because every input is hashed, the either-or guarantee
+ * does not depend on extra properties of ML-KEM. (Leaner combiners such as X-Wing skip the ML-KEM
+ * ciphertext/key and rely on ML-KEM's ciphertext-second-preimage resistance instead — see
+ * draft-irtf-cfrg-hybrid-kems §6 and draft-connolly-cfrg-xwing-kem.) All fields are fixed-length,
+ * so the concatenation is unambiguous.
  *
- * ⚠ Educational. It is NOT wire-compatible with X-Wing (X-Wing uses raw X25519, not DHKEM).
- *   In production prefer a vetted implementation (TLS stack, HPKE library, X-Wing lib).
+ * For comparison, TLS X25519MLKEM768 (RFC 10024) does no extra hashing: it simply concatenates
+ * ss_MLKEM || ss_X25519 (64 B) and feeds that into the TLS 1.3 key schedule, which already binds
+ * the whole handshake transcript (including both key shares).
+ *
+ * ⚠ Educational and not interoperable with X-Wing or any standard. In production use a vetted
+ *   implementation (your TLS stack, an HPKE library with PQ suites, an X-Wing library).
  */
 export const HYBRID_X25519_MLKEM768: Kem = (() => {
-  const LABEL = Buffer.from('demo-hybrid-x25519-mlkem768-v1');
+  const LABEL = Buffer.from('demo-hybrid-x25519-mlkem768-v2');
   const PQ_PK = 1184; // ML-KEM-768 encapsulation key size
   const PQ_CT = 1088; // ML-KEM-768 ciphertext size
 
-  const combine = (ssPq: Buffer, ssX: Buffer, ctX: Uint8Array, pkX: Uint8Array) =>
-    createHash('sha3-256').update(LABEL).update(ssPq).update(ssX).update(ctX).update(pkX).digest();
+  // pk = pk_PQ || pk_T and ct = ct_PQ || ct_T, so hashing them whole covers all four values.
+  const combine = (ssPq: Buffer, ssX: Buffer, ct: Uint8Array, pk: Uint8Array) =>
+    createHash('sha3-256').update(LABEL).update(ssPq).update(ssX).update(ct).update(pk).digest();
 
   return {
     id: 'Hybrid-X25519+ML-KEM-768',
     generateKeyPair() {
       const pq = ML_KEM_768.generateKeyPair();
       const x = X25519_KEM.generateKeyPair();
-      return {
-        publicKey: Buffer.concat([pq.publicKey, x.publicKey]),
-        privateKey: { pq: pq.privateKey, x: x.privateKey, pkX: x.publicKey },
-      };
+      const publicKey = Buffer.concat([pq.publicKey, x.publicKey]);
+      return { publicKey, privateKey: { pq: pq.privateKey, x: x.privateKey, pk: publicKey } };
     },
     encapsulate(publicKey) {
-      const pkPq = publicKey.subarray(0, PQ_PK);
-      const pkX = publicKey.subarray(PQ_PK);
-      const pq = ML_KEM_768.encapsulate(pkPq);
-      const x = X25519_KEM.encapsulate(pkX);
-      return {
-        sharedSecret: combine(pq.sharedSecret, x.sharedSecret, x.ciphertext, pkX),
-        ciphertext: Buffer.concat([pq.ciphertext, x.ciphertext]),
-      };
+      const pq = ML_KEM_768.encapsulate(publicKey.subarray(0, PQ_PK));
+      const x = X25519_KEM.encapsulate(publicKey.subarray(PQ_PK));
+      const ciphertext = Buffer.concat([pq.ciphertext, x.ciphertext]);
+      return { sharedSecret: combine(pq.sharedSecret, x.sharedSecret, ciphertext, publicKey), ciphertext };
     },
     decapsulate(privateKey, ciphertext) {
-      const sk = privateKey as { pq: unknown; x: unknown; pkX: Uint8Array };
-      const ctPq = ciphertext.subarray(0, PQ_CT);
-      const ctX = ciphertext.subarray(PQ_CT);
-      const ssPq = ML_KEM_768.decapsulate(sk.pq, ctPq);
-      const ssX = X25519_KEM.decapsulate(sk.x, ctX);
-      return combine(ssPq, ssX, ctX, sk.pkX);
+      const sk = privateKey as { pq: unknown; x: unknown; pk: Uint8Array };
+      const ssPq = ML_KEM_768.decapsulate(sk.pq, ciphertext.subarray(0, PQ_CT));
+      const ssX = X25519_KEM.decapsulate(sk.x, ciphertext.subarray(PQ_CT));
+      return combine(ssPq, ssX, ciphertext, sk.pk);
     },
   };
 })();
