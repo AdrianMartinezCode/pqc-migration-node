@@ -60,7 +60,8 @@ ML-KEM is still young compared to ECC.
 
 ## Sample results (Node 24.23, OpenSSL 3.5.9, one laptop core)
 
-Your numbers will differ. Look at the *orders of magnitude*.
+Your numbers will differ. Look at the *orders of magnitude*. The full, unedited output of every
+example is in [EXECUTION.md](EXECUTION.md).
 
 **Key exchange (01)**
 
