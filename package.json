@@ -1,5 +1,5 @@
 {
-  "name": "post-quantum-cryptography",
+  "name": "pqc-migration-node",
   "version": "0.1.0",
   "private": true,
   "description": "Side-by-side examples: classical vs post-quantum cryptography for everyday Node.js/TypeScript use cases",
