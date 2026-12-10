@@ -15,6 +15,7 @@
     "ex:encrypt": "tsx src/examples/04-hybrid-encryption.ts",
     "ex:tls": "tsx src/examples/05-tls.ts",
     "all": "npm run check-env && npm run ex:kex && npm run ex:sign && npm run ex:jwt && npm run ex:encrypt && npm run ex:tls",
+    "report": "bash scripts/generate-execution-log.sh",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

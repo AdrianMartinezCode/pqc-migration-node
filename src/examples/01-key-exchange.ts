@@ -9,7 +9,7 @@
  * algorithm breaks X25519/ECDH/RSA key exchange, so key establishment is the most
  * urgent thing to migrate (NIST IR 8547 deprecates it after 2030).
  */
-import { timingSafeEqual } from 'node:crypto';
+import { hkdfSync, timingSafeEqual } from 'node:crypto';
 import {
   HYBRID_X25519_MLKEM768,
   ML_KEM_1024,
@@ -18,7 +18,7 @@ import {
   X25519_KEM,
   type Kem,
 } from '../lib/kem.ts';
-import { assert, bench, fmtBytes, fmtOps, section, table, title } from '../lib/util.ts';
+import { assert, bench, fmtBytes, fmtOps, kv, preview, section, table, title } from '../lib/util.ts';
 
 title('01 — Key exchange: classical vs post-quantum vs hybrid');
 
@@ -36,13 +36,39 @@ const kems: { kem: Kem; quantumSafe: string }[] = [
   { kem: HYBRID_X25519_MLKEM768, quantumSafe: 'yes (either)' },
 ];
 
-section('Correctness');
+section('Step-by-step: real inputs and outputs for each algorithm');
 for (const { kem } of kems) {
+  console.log(`\n  [${kem.id}]`);
+  // 1. Alice generates a key pair and publishes the public key.
   const alice = kem.generateKeyPair();
+  // 2. Bob encapsulates: gets a fresh random shared secret + a ciphertext to send back.
   const bob = kem.encapsulate(alice.publicKey);
+  // 3. Alice decapsulates the ciphertext with her private key.
   const aliceSecret = kem.decapsulate(alice.privateKey, bob.ciphertext);
+  // 4. Both turn the shared secret into an actual AES-256 key with HKDF.
+  const aesKey = Buffer.from(hkdfSync('sha256', aliceSecret, Buffer.alloc(0), 'demo session key', 32));
+  kv([
+    ['1. Alice -> Bob   public key', preview(alice.publicKey)],
+    ['2. Bob -> Alice   ciphertext', preview(bob.ciphertext)],
+    ['   Bob keeps      shared secret', preview(bob.sharedSecret)],
+    ['3. Alice derives  shared secret', preview(aliceSecret)],
+    ['4. HKDF ->        AES-256 key', preview(aesKey)],
+  ]);
   assert(timingSafeEqual(aliceSecret, bob.sharedSecret), `${kem.id}: both sides derive the same secret`);
+  const eve = kem.generateKeyPair();
+  let eveSecret: Buffer;
+  try {
+    eveSecret = kem.decapsulate(eve.privateKey, bob.ciphertext);
+  } catch {
+    eveSecret = Buffer.alloc(32);
+  }
+  assert(!eveSecret.equals(bob.sharedSecret), `${kem.id}: a different private key gets a different (useless) secret`);
 }
+console.log(`
+  Note: only the public key and the ciphertext travel over the network. An eavesdropper who records
+  them can't compute the shared secret — unless the algorithm is broken (X25519 by a future quantum
+  computer). ML-KEM decapsulation with the wrong key returns a pseudo-random secret ("implicit
+  rejection") instead of an error, so it leaks nothing.`);
 
 section('Sizes and speed (what changes for your network & CPU)');
 const rows = kems.map(({ kem, quantumSafe }) => {

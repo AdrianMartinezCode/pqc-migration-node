@@ -11,6 +11,7 @@ comparison table and checks that it works. Everything uses **native `node:crypto
 ```bash
 npm install
 npm run all          # or run one: ex:kex | ex:sign | ex:jwt | ex:encrypt | ex:tls
+npm run report       # re-run everything and rewrite EXECUTION.md
 ```
 
 | # | Example | Classical | Post-quantum | Script |

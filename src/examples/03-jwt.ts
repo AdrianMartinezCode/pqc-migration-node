@@ -13,7 +13,7 @@
  */
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { signJwt, verifyJwt, type JwsAlg, type TrustedKey } from '../lib/jws.ts';
-import { assert, fmtBytes, section, table, title } from '../lib/util.ts';
+import { assert, fmtBytes, fromB64url, kv, previewStr, section, table, title } from '../lib/util.ts';
 
 title('03 — JWT: classical vs post-quantum');
 
@@ -71,9 +71,30 @@ table(
   }),
 );
 
-section('Sample ML-DSA-65 JWT (truncated)');
-const sample = tokens.get('ML-DSA-65')!;
-console.log(`  ${sample.slice(0, 110)}…${sample.slice(-20)}`);
+section('Input: the claims every token below carries');
+console.log(`  ${JSON.stringify(claims)}`);
+
+section('Step-by-step: what each issued token looks like, and what the API gets back');
+for (const { alg } of algs) {
+  const token = tokens.get(alg)!;
+  const [h, p, s] = token.split('.') as [string, string, string];
+  const verified = verifyJwt(token, [{ kid: `${alg}-2026`, alg, key: verifyKey(alg) }]);
+  console.log(`\n  [${alg}]`);
+  kv([
+    ['header (decoded)', fromB64url(h).toString()],
+    ['header (base64url)', h],
+    ['payload (base64url)', previewStr(p, 40, 12)],
+    ['signature (base64url)', previewStr(s, 40, 12)],
+    ['signature bytes', fmtBytes(fromB64url(s).length)],
+    ['full token', previewStr(token, 70, 24)],
+    ['verifyJwt() -> claims', `sub=${verified.sub}, scope="${verified.scope}", exp=${verified.exp}`],
+  ]);
+}
+
+section('Complete ES256 token (classical, for reference)');
+console.log(`  ${tokens.get('ES256')}`);
+section('Complete ML-DSA-44 token (post-quantum) — paste into jwt.io to see header/payload');
+console.log(`  ${tokens.get('ML-DSA-44')}`);
 
 section('JWKS entry for an ML-DSA key (draft-ietf-cose-dilithium: kty "AKP")');
 const jwk = keys['ML-DSA-65'].publicKey.export({ format: 'jwk' }) as Record<string, string>;

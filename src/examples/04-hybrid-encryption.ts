@@ -16,7 +16,7 @@
  */
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
 import { HYBRID_X25519_MLKEM768, ML_KEM_768, X25519_KEM, type Kem } from '../lib/kem.ts';
-import { assert, fmtBytes, section, table, title } from '../lib/util.ts';
+import { assert, fmtBytes, kv, preview, previewStr, section, table, title } from '../lib/util.ts';
 
 interface Sealed {
   suite: string;
@@ -58,13 +58,43 @@ title('04 — Encrypt-to-recipient: X25519 vs ML-KEM-768 vs Hybrid (KEM + HKDF +
 const plaintext = Buffer.from(JSON.stringify({ patientId: 'P-7781', diagnosis: 'redacted', ssn: '***-**-1234' }));
 const aad = Buffer.from('record:P-7781'); // binds ciphertext to its DB row
 
+section('Inputs');
+kv([
+  ['plaintext', plaintext.toString()],
+  ['AAD (not secret)', aad.toString()],
+]);
+
 const rows = [];
 for (const kem of [X25519_KEM, ML_KEM_768, HYBRID_X25519_MLKEM768]) {
   section(kem.id);
   const recipient = kem.generateKeyPair();
   const sealed = seal(kem, recipient.publicKey, plaintext, aad);
+  const decrypted = open(kem, recipient.privateKey, sealed, aad);
 
-  assert(open(kem, recipient.privateKey, sealed, aad).equals(plaintext), 'recipient decrypts the record');
+  // What you would actually store in the DB / send over the wire:
+  const envelope = {
+    suite: sealed.suite,
+    kem_ct: sealed.kemCiphertext.toString('base64url'),
+    iv: sealed.iv.toString('base64url'),
+    ct: sealed.ciphertext.toString('base64url'),
+    tag: sealed.tag.toString('base64url'),
+  };
+  const stored = JSON.stringify(envelope);
+
+  console.log('  seal(recipientPublicKey, plaintext, aad) produces:');
+  kv([
+    ['recipient public key', preview(recipient.publicKey)],
+    ['kem ciphertext', preview(sealed.kemCiphertext)],
+    ['iv (nonce)', preview(sealed.iv)],
+    ['AES-GCM ciphertext', preview(sealed.ciphertext)],
+    ['GCM tag', preview(sealed.tag)],
+  ], '    ');
+  console.log('  stored envelope (JSON, base64url fields):');
+  console.log(`    ${previewStr(stored, 150, 60)}`);
+  console.log('  open(recipientPrivateKey, envelope, aad) returns:');
+  console.log(`    ${decrypted.toString()}`);
+
+  assert(decrypted.equals(plaintext), 'recipient decrypts the record');
 
   const tampered = { ...sealed, ciphertext: Buffer.from(sealed.ciphertext) };
   tampered.ciphertext[0]! ^= 1;
@@ -82,6 +112,7 @@ for (const kem of [X25519_KEM, ML_KEM_768, HYBRID_X25519_MLKEM768]) {
     'recipient pk': fmtBytes(recipient.publicKey.length),
     'kem ct': fmtBytes(sealed.kemCiphertext.length),
     'overhead / message': fmtBytes(overhead),
+    'stored JSON': fmtBytes(stored.length),
     plaintext: fmtBytes(plaintext.length),
   });
 }

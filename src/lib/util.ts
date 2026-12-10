@@ -63,6 +63,27 @@ export function table(rows: Record<string, string | number>[]): void {
   for (const r of rows) console.log(fmt(cols.map((c) => String(r[c] ?? ''))));
 }
 
+/**
+ * Readable preview of binary data. Short values (<= 48 bytes) are printed in full;
+ * longer ones show the first and last bytes plus the total length.
+ */
+export function preview(buf: Uint8Array, encoding: 'hex' | 'base64url' = 'hex'): string {
+  const b = Buffer.from(buf);
+  if (b.length <= 48) return `${b.toString(encoding)}  (${b.length} B)`;
+  return `${b.subarray(0, 24).toString(encoding)}…${b.subarray(-8).toString(encoding)}  (${b.length.toLocaleString('en-US')} B)`;
+}
+
+/** Same idea for long strings (tokens, PEMs): keep head and tail. */
+export function previewStr(s: string, head = 60, tail = 20): string {
+  return s.length <= head + tail + 10 ? s : `${s.slice(0, head)}…${s.slice(-tail)}  (${s.length.toLocaleString('en-US')} chars)`;
+}
+
+/** Print aligned "label : value" lines, indented. */
+export function kv(pairs: [string, string][], indent = '  '): void {
+  const w = Math.max(...pairs.map(([k]) => k.length));
+  for (const [k, v] of pairs) console.log(`${indent}${k.padEnd(w)} : ${v}`);
+}
+
 export function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`Assertion failed: ${msg}`);
   console.log(`  ✔ ${msg}`);

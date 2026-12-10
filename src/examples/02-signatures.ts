@@ -13,7 +13,7 @@
  *            huge/slow signatures — good for rarely-signed, long-lived artifacts.
  */
 import { generateKeyPairSync, sign, verify, type KeyObject } from 'node:crypto';
-import { assert, bench, fmtBytes, fmtOps, rawPublicKeySize, section, table, title } from '../lib/util.ts';
+import { assert, bench, fmtBytes, fmtOps, kv, preview, rawPublicKeySize, section, table, title } from '../lib/util.ts';
 
 title('02 — Signatures: classical vs post-quantum');
 
@@ -47,16 +47,39 @@ const algs: Alg[] = [
 
 const message = Buffer.from(JSON.stringify({ webhook: 'order.paid', orderId: 'A-1042', amount: 99.9 }));
 
-section('Correctness + tamper detection');
+// An attacker changes the amount from 99.9 to 9999 in transit.
+const tampered = Buffer.from(message.toString().replace('99.9', '9999'));
+
+section('Inputs');
+kv([
+  ['message (signed)', message.toString()],
+  ['tampered message', tampered.toString()],
+]);
+
+section('Step-by-step: real inputs and outputs for each algorithm');
 for (const a of algs) {
+  console.log(`\n  [${a.name}]`);
   const { publicKey, privateKey } = a.keygen();
   const sig = sign(a.digest, message, privateKey);
-  const tampered = Buffer.from(message);
-  tampered[tampered.length - 2] ^= 1;
-  assert(
-    verify(a.digest, message, publicKey, sig) && !verify(a.digest, tampered, publicKey, sig),
-    `${a.name}: valid signature verifies, tampered message is rejected`,
-  );
+  const okValid = verify(a.digest, message, publicKey, sig);
+  const okTampered = verify(a.digest, tampered, publicKey, sig);
+  const pem = publicKey.export({ type: 'spki', format: 'pem' }).toString().trim().split('\n');
+  kv([
+    ['public key (PEM)', `${pem[0]} … ${pem.length - 2} base64 line(s) … ${pem.at(-1)}`],
+    ['public key (raw or DER)', preview(raw(publicKey))],
+    ['sign(message) -> signature', preview(sig)],
+    ['verify(message, signature)', String(okValid)],
+    ['verify(tampered, signature)', String(okTampered)],
+  ]);
+  assert(okValid && !okTampered, `${a.name}: valid signature verifies, tampered message is rejected`);
+}
+
+function raw(key: KeyObject): Buffer {
+  try {
+    return key.export({ format: 'raw-public' } as never) as Buffer;
+  } catch {
+    return key.export({ type: 'spki', format: 'der' }); // RSA: no raw form in Node, show DER
+  }
 }
 
 section('Sizes and speed (signing a ~60 byte webhook payload)');
