@@ -2,11 +2,11 @@
 
 Complete, unedited output of every example in this repo. Regenerate with `npm run report`.
 
-- **Date:** 2026-12-10 08:53 UTC
+- **Date:** 2026-12-10 10:16 UTC
 - **Node.js:** v24.23.0
 - **OpenSSL:** 3.5.9
 - **Platform:** Linux 6.6.87.2-microsoft-standard-WSL2, Intel(R) Core(TM) Ultra 7 258V
-- **Commit:** ae4f25d
+- **Commit:** 5755d2d
 
 How to read it:
 
@@ -72,63 +72,69 @@ Key exchange: real public keys, ciphertexts and shared secrets for X25519, ML-KE
 --- Step-by-step: real inputs and outputs for each algorithm ---
 
   [DHKEM-X25519]
-  1. Alice -> Bob   public key    : d1c884239182b7d5864682f3ec2da9a3020b48d7844432a4b88bfd456fd9f053  (32 B)
-  2. Bob -> Alice   ciphertext    : e9753be6412e2e9c8233103b3dcf247dd725a2161985fe2700802b7190fc7805  (32 B)
-     Bob keeps      shared secret : d533126c0b7fb7d4fa71ebca820a9d3a8f0d1655795eb1d9ccdfeecc886015ed  (32 B)
-  3. Alice derives  shared secret : d533126c0b7fb7d4fa71ebca820a9d3a8f0d1655795eb1d9ccdfeecc886015ed  (32 B)
-  4. HKDF ->        AES-256 key   : e4abaefd23ffab9f8bd89e723443704a42997b118b796af96cb1a93bd5882a39  (32 B)
+  1. Alice -> Bob   public key    : 769e1a125cb8bd95b761264793cce6a68c6fd5ed873ca7b2313bbaa18b4ff10c  (32 B)
+  2. Bob -> Alice   ciphertext    : 05e04af294ab85bedd03f47aebb0c6297930e03087d0f552e81e9b111969c72e  (32 B)
+     Bob keeps      shared secret : 01b310b339f8184b55e915aab8701367fcd4c2058c394e99578161be49762433  (32 B)
+  3. Alice derives  shared secret : 01b310b339f8184b55e915aab8701367fcd4c2058c394e99578161be49762433  (32 B)
+  4. HKDF ->        AES-256 key   : d79142fa9a7aad9a7fc7c8d3158e2db213081a483d0689305a247103a663d15c  (32 B)
   ✔ DHKEM-X25519: both sides derive the same secret
   ✔ DHKEM-X25519: a different private key gets a different (useless) secret
 
   [ML-KEM-512]
-  1. Alice -> Bob   public key    : b6ebce4eb56e99b38169a88391567402b12d59353b20635b…67de2a050df594ab  (800 B)
-  2. Bob -> Alice   ciphertext    : a556edf19c1ae0336f5e14e50a9d2265b451b45b4af0cccc…3c9c5c6a361ba885  (768 B)
-     Bob keeps      shared secret : db6f4d938e85641914baa0a443cd0a6a0aaa3b1912cc063c0ac3598b613d74c1  (32 B)
-  3. Alice derives  shared secret : db6f4d938e85641914baa0a443cd0a6a0aaa3b1912cc063c0ac3598b613d74c1  (32 B)
-  4. HKDF ->        AES-256 key   : 98454eb3d9d1e3cbe153358821b56286b0891ef5f29aa62f22b9ad85c8552ba0  (32 B)
+  1. Alice -> Bob   public key    : 89d0bc57f83311312e6c936560823bbb66a19fa3a80aa9b4…4f3718a084ec0066  (800 B)
+  2. Bob -> Alice   ciphertext    : 9616a138823acb067d76a5559965f10ff3b40a7d92cc6e54…01448d1e566e428f  (768 B)
+     Bob keeps      shared secret : 3a441be3c760d03a04b107f52a5e5ce0bd54837938aa825207cd99d6fe65d577  (32 B)
+  3. Alice derives  shared secret : 3a441be3c760d03a04b107f52a5e5ce0bd54837938aa825207cd99d6fe65d577  (32 B)
+  4. HKDF ->        AES-256 key   : a1a625219d50b6f171d39d9a70a313583a01c79e9397905277ca9d87369d0c9f  (32 B)
   ✔ ML-KEM-512: both sides derive the same secret
   ✔ ML-KEM-512: a different private key gets a different (useless) secret
 
   [ML-KEM-768]
-  1. Alice -> Bob   public key    : 643c1c476804eb91c3112922d8280933cb5298d932201749…140302e6608d6035  (1,184 B)
-  2. Bob -> Alice   ciphertext    : f7479f4bd4f1d0f32b8fc43bd0f97eb583cd1081097a0826…c77bec2e23e9708d  (1,088 B)
-     Bob keeps      shared secret : e8431fb8343c62d0e0080ac903f6e23a526dd400d877d7285826f79c7a942589  (32 B)
-  3. Alice derives  shared secret : e8431fb8343c62d0e0080ac903f6e23a526dd400d877d7285826f79c7a942589  (32 B)
-  4. HKDF ->        AES-256 key   : 60be1f67f807b67f42596be70d9abd4db08f03e0d9ae6385dbaa08c75dadc715  (32 B)
+  1. Alice -> Bob   public key    : 9b7a550670ac42065d417622e1486a13a69ab86257f7b704…bb9b9b187162970c  (1,184 B)
+  2. Bob -> Alice   ciphertext    : 8bb0d6f4dc2276f871ac987e7939de211e93acf4198e631e…d886ad686ada7605  (1,088 B)
+     Bob keeps      shared secret : 400f6c89bf50b8d58a8d9fe3630cbae39a0662c3265105cc012ac2d26ef4a393  (32 B)
+  3. Alice derives  shared secret : 400f6c89bf50b8d58a8d9fe3630cbae39a0662c3265105cc012ac2d26ef4a393  (32 B)
+  4. HKDF ->        AES-256 key   : d17012f5ffee4f330cda236ba0a6225248ccff10b1d3105790dbc8780d6c7b09  (32 B)
   ✔ ML-KEM-768: both sides derive the same secret
   ✔ ML-KEM-768: a different private key gets a different (useless) secret
 
   [ML-KEM-1024]
-  1. Alice -> Bob   public key    : ec5c1838a315efa367c3acc1188318dc99bb31cb08460374…e16fe3ddf837b50c  (1,568 B)
-  2. Bob -> Alice   ciphertext    : e6da56cdfa9e226572424733050c7c4a25957d8891109514…2656906353c84dab  (1,568 B)
-     Bob keeps      shared secret : 9088d36957880eff5a896bdf76accc8d7c6087d1bfd2c11023b6ff9909a35dfc  (32 B)
-  3. Alice derives  shared secret : 9088d36957880eff5a896bdf76accc8d7c6087d1bfd2c11023b6ff9909a35dfc  (32 B)
-  4. HKDF ->        AES-256 key   : b33540cb44cfb02f24e17942d9dcfc87ce69f2be9edde00ae296d6795c454cfb  (32 B)
+  1. Alice -> Bob   public key    : 14a41ee452ccbf0c0e49478c48f6415f22050ad4c0cc389d…cc41c40810b860b7  (1,568 B)
+  2. Bob -> Alice   ciphertext    : a787e4a2a90300e991f0403f46a6f9f903c1ba19523b40d6…0c721c28250532d6  (1,568 B)
+     Bob keeps      shared secret : ce27d3bd293e56edcbe2bcecc65f6eddcaca825233a68da3ac89c6fb237ef2a1  (32 B)
+  3. Alice derives  shared secret : ce27d3bd293e56edcbe2bcecc65f6eddcaca825233a68da3ac89c6fb237ef2a1  (32 B)
+  4. HKDF ->        AES-256 key   : 68db0292db35cc355040d8c66bd1860cc740482efaccf019780eeeaf562566af  (32 B)
   ✔ ML-KEM-1024: both sides derive the same secret
   ✔ ML-KEM-1024: a different private key gets a different (useless) secret
 
   [Hybrid-X25519+ML-KEM-768]
-  1. Alice -> Bob   public key    : f9421e8a651286963427c12c6db3323de81a488b9d6256c9…efad1bc255952d66  (1,216 B)
-  2. Bob -> Alice   ciphertext    : a5d5f44308e0775586f11b6741f4b5683531333f3c784725…d3fd6daeb0416341  (1,120 B)
-     Bob keeps      shared secret : aa19800befd42adf0f43a41819d403a8a5b68224631d67ce2d3caf9142876c8a  (32 B)
-  3. Alice derives  shared secret : aa19800befd42adf0f43a41819d403a8a5b68224631d67ce2d3caf9142876c8a  (32 B)
-  4. HKDF ->        AES-256 key   : 5320e964bba040dd2aecfcc17efce4f17e73dcf553efdc9b37362cd239fee980  (32 B)
+  1. Alice -> Bob   public key    : aea183c61a00f940bf33a4165aa4813ed0430b543c22aca9…b6df3c4d22d74678  (1,216 B)
+  2. Bob -> Alice   ciphertext    : 84d820ab3371106c931fde66e3e3e591d0316d406034b479…fa0ca9f8880d8678  (1,120 B)
+     Bob keeps      shared secret : c38b696a42ba8abb4a33cf59c03baa6037094854e5803b1482809f0ee36530d9  (32 B)
+  3. Alice derives  shared secret : c38b696a42ba8abb4a33cf59c03baa6037094854e5803b1482809f0ee36530d9  (32 B)
+  4. HKDF ->        AES-256 key   : f38469862309116e572df7360395b2de303dcfe9065ed1fa216eaf0b7b151c4b  (32 B)
   ✔ Hybrid-X25519+ML-KEM-768: both sides derive the same secret
   ✔ Hybrid-X25519+ML-KEM-768: a different private key gets a different (useless) secret
 
   Note: only the public key and the ciphertext travel over the network. An eavesdropper who records
   them can't compute the shared secret — unless the algorithm is broken (X25519 by a future quantum
-  computer). ML-KEM decapsulation with the wrong key returns a pseudo-random secret ("implicit
-  rejection") instead of an error, so it leaks nothing.
+  computer). ML-KEM decapsulation with the wrong key or a tampered ciphertext returns a
+  pseudo-random secret instead of an error ("implicit rejection", FIPS 203 Alg. 18): there is no
+  error oracle to probe, which is part of how ML-KEM achieves IND-CCA security. (It is not a
+  guarantee against timing or other side channels — that depends on the implementation.)
 
 --- Sizes and speed (what changes for your network & CPU) ---
+  Timed per call: encaps = parse the raw public key + encapsulate (realistic for TLS, where the
+  peer's key is new every connection); decaps = decapsulate with an already-loaded private key.
+  One run, single core, OpenSSL 3.5.9: compare orders of magnitude, not exact numbers.
+
 algorithm                | quantum-safe | public key | ciphertext | keygen  | encaps  | decaps 
 -------------------------|--------------|------------|------------|---------|---------|--------
-DHKEM-X25519             | NO  (Shor)   | 32 B       | 32 B       | 48.1k/s | 19.3k/s | 35.8k/s
-ML-KEM-512               | yes (cat. 1) | 800 B      | 768 B      | 48.4k/s | 50.7k/s | 61.7k/s
-ML-KEM-768               | yes (cat. 3) | 1,184 B    | 1,088 B    | 32.2k/s | 34.9k/s | 46.5k/s
-ML-KEM-1024              | yes (cat. 5) | 1,568 B    | 1,568 B    | 23.4k/s | 24.7k/s | 33.6k/s
-Hybrid-X25519+ML-KEM-768 | yes (either) | 1,216 B    | 1,120 B    | 16.3k/s | 11.9k/s | 16.6k/s
+DHKEM-X25519             | NO  (Shor)   | 32 B       | 32 B       | 42.6k/s | 15.5k/s | 24.8k/s
+ML-KEM-512               | yes (cat. 1) | 800 B      | 768 B      | 35.4k/s | 37.9k/s | 43.2k/s
+ML-KEM-768               | yes (cat. 3) | 1,184 B    | 1,088 B    | 23.1k/s | 27.7k/s | 26.9k/s
+ML-KEM-1024              | yes (cat. 5) | 1,568 B    | 1,568 B    | 15.6k/s | 16.1k/s | 25.8k/s
+Hybrid-X25519+ML-KEM-768 | yes (either) | 1,216 B    | 1,120 B    | 14.0k/s | 8.0k/s  | 12.6k/s
 
 Takeaways:
   • ML-KEM is FAST (often on par with or faster than X25519). CPU is not the problem.
@@ -159,64 +165,64 @@ Signatures: real keys and signatures for one webhook payload, plus a tampered co
 
   [RSA-2048 (RS256)]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 7 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 30820122300d06092a864886f70d01010105000382010f00…ee18d70203010001  (294 B)
-  sign(message) -> signature  : 60da18e598dec6f9acb1e89bc9ae5c53cfbf9f79042b3325…7808bab2f240b119  (256 B)
+  public key (raw or DER)     : 30820122300d06092a864886f70d01010105000382010f00…7c391d0203010001  (294 B)
+  sign(message) -> signature  : 2808e6978c6596f992f9a60b64c97482499ef062c75e5807…094d12bf35e2f57b  (256 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ RSA-2048 (RS256): valid signature verifies, tampered message is rejected
 
   [ECDSA P-256 (ES256)]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 2 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 0460bff4d21d7abf8c4eac183b4bb6149170869c0d76bd3e…7768e17d7ade72d5  (65 B)
-  sign(message) -> signature  : 3044022007af347f76ba6d1dd83b6e61ab20280d84934496…5acae52e09d5f3a0  (70 B)
+  public key (raw or DER)     : 043dc590cdc943d7905cecbbaf61b8b74f6a68a8d06e91a2…34fdf8cfc77df6c5  (65 B)
+  sign(message) -> signature  : 3045022100c6f352083da9470e348349dabe7733a835a2c6…63196eb69b075556  (71 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ ECDSA P-256 (ES256): valid signature verifies, tampered message is rejected
 
   [Ed25519 (EdDSA)]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 1 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 6ea1280a437d8c44ea6bbb7b2c16b6db304cf2eeb437cb5ea126897374e887c9  (32 B)
-  sign(message) -> signature  : f3b6af7c86af5f2caf29aba67da28e70e0bd31d110ebb1c7…6fe02a19297faa07  (64 B)
+  public key (raw or DER)     : b53329d1bb021161f2cc2dceb3ab80cbc053ff6cba741662c738d0137bca28c4  (32 B)
+  sign(message) -> signature  : 7c35b1fecc90aa281a663c1833ac03e6fef8b2a799049611…625cf25211fb330f  (64 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ Ed25519 (EdDSA): valid signature verifies, tampered message is rejected
 
   [ML-DSA-44]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 28 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 9bcca138ff366df53a3f147fdccf3420acfc10e6d1d6985a…bd78b202244b1405  (1,312 B)
-  sign(message) -> signature  : 81d5c71cef9e4b61f2be1c76d28da73ee9de1ba4666c433e…0000000012273b46  (2,420 B)
+  public key (raw or DER)     : 649a0dbcc38ac49e22c87b0d265e0ad77d1a7e2c19754c1b…57dbdaecfc8f8a72  (1,312 B)
+  sign(message) -> signature  : 083eca8880cdc3445cad6d8fadc3f465610c899dd294d4a6…000000000d1e2f44  (2,420 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ ML-DSA-44: valid signature verifies, tampered message is rejected
 
   [ML-DSA-65]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 42 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 76a0bb93d8be8ccb06a08c8e37305b7628afd91a7ba9ef87…762a7d5936464b30  (1,952 B)
-  sign(message) -> signature  : 1bc1c01d2f4558d2f3fbe1973066441b1645c215396a406b…0000070c12181f24  (3,309 B)
+  public key (raw or DER)     : d99414d93b9034f9047b4de5b5c9424303fe0d823dd45be7…d18a782f5544974e  (1,952 B)
+  sign(message) -> signature  : e948fc6809adddd4f9d2993c3f37644cab6ab84f0cbe2fe4…0000070c15181e27  (3,309 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ ML-DSA-65: valid signature verifies, tampered message is rejected
 
   [ML-DSA-87]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 55 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 9eccf17b33dbf64fe4ae5b365dc1dde14b7525c5492183d2…4be168d88f33f524  (2,592 B)
-  sign(message) -> signature  : d9a31af312cbac0c6255fd47752f01c2add71e65b2a9ec25…0f151d252c343a44  (4,627 B)
+  public key (raw or DER)     : e75993ed935759166f89856a598cf392454fad788acad88f…06b68a27d5df2a59  (2,592 B)
+  sign(message) -> signature  : 3362344891d7567d37ddfb7ccfbd31ca326d0f33668c9632…070d141a21293035  (4,627 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ ML-DSA-87: valid signature verifies, tampered message is rejected
 
   [SLH-DSA-SHA2-128f]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 2 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : d16c7cad71364c29f4b23c4d566a5473fb661a45c3d1a974d9a83c5e23183b37  (32 B)
-  sign(message) -> signature  : e2ba5977f62fd73144012040efa14e75f6b3290d5e919cca…7bfe6e4612f57b37  (17,088 B)
+  public key (raw or DER)     : d3408c49dc6969a139bb3e001b0400b70c203f22b2a7768dcb758d6150a545e1  (32 B)
+  sign(message) -> signature  : 41a279602faccf0bd0aa84ac606e449acc9782e07aa574fb…42d407e057a8b124  (17,088 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ SLH-DSA-SHA2-128f: valid signature verifies, tampered message is rejected
 
   [SLH-DSA-SHA2-128s]
   public key (PEM)            : -----BEGIN PUBLIC KEY----- … 2 base64 line(s) … -----END PUBLIC KEY-----
-  public key (raw or DER)     : 5956e97e01bc65331632ba7926d7af46be2d32330c89f285e67a00331d42be08  (32 B)
-  sign(message) -> signature  : 421271bc7ad7cf60178a0ca2616a454e33e77864d9d8100e…0a7bd71e01d0cbe8  (7,856 B)
+  public key (raw or DER)     : bf370aa55edee40c86b85c44fc08faa37ba6a5b164eb7259a84f23fc78332e8f  (32 B)
+  sign(message) -> signature  : 64ca121b3b3994d2bb9acf6ff966c81b4fdde068d5f06f93…c98762878b40d88f  (7,856 B)
   verify(message, signature)  : true
   verify(tampered, signature) : false
   ✔ SLH-DSA-SHA2-128s: valid signature verifies, tampered message is rejected
@@ -224,23 +230,28 @@ Signatures: real keys and signatures for one webhook payload, plus a tampered co
 --- Sizes and speed (signing a ~60 byte webhook payload) ---
 algorithm           | quantum-safe | public key | signature | sign    | verify 
 --------------------|--------------|------------|-----------|---------|--------
-RSA-2048 (RS256)    | NO           | 294 B      | 256 B     | 2.3k/s  | 63.3k/s
-ECDSA P-256 (ES256) | NO           | 65 B       | 71 B      | 50.8k/s | 21.1k/s
-Ed25519 (EdDSA)     | NO           | 32 B       | 64 B      | 53.4k/s | 18.0k/s
-ML-DSA-44           | yes (cat. 2) | 1,312 B    | 2,420 B   | 3.1k/s  | 14.4k/s
-ML-DSA-65           | yes (cat. 3) | 1,952 B    | 3,309 B   | 1.7k/s  | 9.5k/s 
-ML-DSA-87           | yes (cat. 5) | 2,592 B    | 4,627 B   | 1.6k/s  | 6.1k/s 
-SLH-DSA-SHA2-128f   | yes (cat. 1) | 32 B       | 17,088 B  | 108.4/s | 1.8k/s 
-SLH-DSA-SHA2-128s   | yes (cat. 1) | 32 B       | 7,856 B   | 5.0/s   | 5.0k/s 
+RSA-2048 (RS256)    | NO           | 294 B      | 256 B     | 1.5k/s  | 41.4k/s
+ECDSA P-256 (ES256) | NO           | 65 B       | 72 B      | 27.2k/s | 13.5k/s
+Ed25519 (EdDSA)     | NO           | 32 B       | 64 B      | 36.8k/s | 13.2k/s
+ML-DSA-44           | yes (cat. 2) | 1,312 B    | 2,420 B   | 2.1k/s  | 11.2k/s
+ML-DSA-65           | yes (cat. 3) | 1,952 B    | 3,309 B   | 1.2k/s  | 7.6k/s 
+ML-DSA-87           | yes (cat. 5) | 2,592 B    | 4,627 B   | 1.2k/s  | 4.2k/s 
+SLH-DSA-SHA2-128f   | yes (cat. 1) | 32 B       | 17,088 B  | 92.2/s  | 1.6k/s 
+SLH-DSA-SHA2-128s   | yes (cat. 1) | 32 B       | 7,856 B   | 4.5/s   | 4.5k/s 
 
 Takeaways:
-  • ML-DSA speed is in RSA-2048 territory: signing is slower than ECDSA/Ed25519 (~thousands/s
-    per core in OpenSSL 3.5), verification is fast. Fine for tokens/webhooks; budget for it on hot paths.
+  • Speed depends heavily on the implementation. In OpenSSL 3.5 (this table), ML-DSA signing is in
+    RSA-2048 territory and well behind Ed25519. Optimised implementations do much better: Cloudflare
+    measured ML-DSA-44 signing ~5x slower than Ed25519 (RSA-2048: ~70x) and verifying ~2x FASTER
+    than Ed25519 (blog.cloudflare.com/pq-2024). Either way it's fine for tokens/webhooks.
   • ML-DSA-65 signatures are ~3.3 KB (vs 64 B for Ed25519): ~50x bigger. Public keys ~1.9 KB.
     This matters for JWTs in headers/cookies, certificate chains, and per-message signing.
-  • SLH-DSA: tiny keys (32 B) but 8–17 KB signatures and slow signing (esp. "s" variants).
+  • SLH-DSA: tiny keys (32 B) but 7.9–17 KB signatures at the 128-bit level (up to ~50 KB for the
+    256-bit sets) and slow signing (esp. "s" variants).
     Use it for firmware / release signing where you sign rarely and want hash-only assumptions.
-  • RSA public key shown as DER SPKI (Node has no raw RSA export); raw modulus is 256 B.
+  • Size notes: the RSA public key is shown as DER SPKI (294 B; Node has no raw RSA export, the
+    modulus itself is 256 B). The ECDSA signature is DER-encoded (~70–72 B, varies); JWS/JWT ES256
+    uses the fixed 64-byte r||s form instead.
 ```
 
 Exit code: `0`
@@ -258,80 +269,80 @@ JWT: the tokens each algorithm issues, what the API gets back, and an ES256 -> M
 --- Token size per algorithm (same claims) ---
 alg       | quantum-safe    | token length | fits 4 KB cookie?
 ----------|-----------------|--------------|------------------
-HS256     | yes (symmetric) | 299 B        | yes              
-ES256     | NO              | 342 B        | yes              
-Ed25519   | NO              | 347 B        | yes              
-ML-DSA-44 | yes             | 3,493 B      | yes              
-ML-DSA-65 | yes             | 4,678 B      | NO (4734 B)      
-ML-DSA-87 | yes             | 6,436 B      | NO (6492 B)      
+HS256     | yes (symmetric) | 303 B        | yes              
+ES256     | NO              | 346 B        | yes              
+Ed25519   | NO              | 351 B        | yes              
+ML-DSA-44 | yes             | 3,497 B      | yes              
+ML-DSA-65 | yes             | 4,682 B      | NO (4738 B)      
+ML-DSA-87 | yes             | 6,440 B      | NO (6496 B)      
 
 --- Input: the claims every token below carries ---
-  {"iss":"https://auth.example.com","sub":"user_8f14e45f","aud":"orders-api","scope":"orders:read orders:write","iat":1796892831,"exp":1796893731}
+  {"iss":"https://auth.example.com","sub":"user_8f14e45f","aud":"orders-api","scope":"orders:read orders:write","iat":1796897774,"exp":1796898674}
 
 --- Step-by-step: what each issued token looks like, and what the API gets back ---
 
   [HS256]
-  header (decoded)      : {"alg":"HS256","typ":"JWT","kid":"HS256-2026"}
-  header (base64url)    : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkhTMjU2LTIwMjYifQ
-  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTM3MzF9  (192 chars)
-  signature (base64url) : m6U5Ub-siTQBKQ6A-10e0IgaIOZqPw_4QQClr24e7Lk
+  header (decoded)      : {"alg":"HS256","typ":"at+jwt","kid":"HS256-2026"}
+  header (base64url)    : eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6IkhTMjU2LTIwMjYifQ
+  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTg2NzR9  (192 chars)
+  signature (base64url) : ewAyR4o-k0Nd_z6sx9oM49oAQPmM7mO-wB1bhuuteBo
   signature bytes       : 32 B
-  full token            : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkhTMjU2LTIwMjYifQ.eyJpc3M…e0IgaIOZqPw_4QQClr24e7Lk  (299 chars)
-  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796893731
+  full token            : eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6IkhTMjU2LTIwMjYifQ.eyJ…M49oAQPmM7mO-wB1bhuuteBo  (303 chars)
+  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796898674
 
   [ES256]
-  header (decoded)      : {"alg":"ES256","typ":"JWT","kid":"ES256-2026"}
-  header (base64url)    : eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkVTMjU2LTIwMjYifQ
-  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTM3MzF9  (192 chars)
-  signature (base64url) : WrG-EPojz4vqHSj73v5JRpABP9T3Gj4gJKQyFkzn…ifBQqp8qLoWA  (86 chars)
+  header (decoded)      : {"alg":"ES256","typ":"at+jwt","kid":"ES256-2026"}
+  header (base64url)    : eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6IkVTMjU2LTIwMjYifQ
+  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTg2NzR9  (192 chars)
+  signature (base64url) : 5MuKeL2CqkadY-zvc0dAe39rfBgttp7tUjU6ZOB0…0uDTTQHepEsQ  (86 chars)
   signature bytes       : 64 B
-  full token            : eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkVTMjU2LTIwMjYifQ.eyJpc3M…e2TfJX4qV3XJifBQqp8qLoWA  (342 chars)
-  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796893731
+  full token            : eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6IkVTMjU2LTIwMjYifQ.eyJ…FwoRpZA7upHm0uDTTQHepEsQ  (346 chars)
+  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796898674
 
   [Ed25519]
-  header (decoded)      : {"alg":"Ed25519","typ":"JWT","kid":"Ed25519-2026"}
-  header (base64url)    : eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiSldUIiwia2lkIjoiRWQyNTUxOS0yMDI2In0
-  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTM3MzF9  (192 chars)
-  signature (base64url) : H-0AOZ7gX6_8Vh_jJWuFNN9X4LpYXfqEPIAfZlqf…VaqaSCRDeFAw  (86 chars)
+  header (decoded)      : {"alg":"Ed25519","typ":"at+jwt","kid":"Ed25519-2026"}
+  header (base64url)    : eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYXQrand0Iiwia2lkIjoiRWQyNTUxOS0yMDI2In0
+  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTg2NzR9  (192 chars)
+  signature (base64url) : 6ar1hiDTIts7RwbwuwIEvw06_Nt5gNII6xhVl29D…yLjPyEbpgxCg  (86 chars)
   signature bytes       : 64 B
-  full token            : eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiSldUIiwia2lkIjoiRWQyNTUxOS0yMDI2In0.ey…pROp3jnZ_fAGVaqaSCRDeFAw  (347 chars)
-  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796893731
+  full token            : eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYXQrand0Iiwia2lkIjoiRWQyNTUxOS0yMDI2In…IDYEfb6JoWeDyLjPyEbpgxCg  (351 chars)
+  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796898674
 
   [ML-DSA-44]
-  header (decoded)      : {"alg":"ML-DSA-44","typ":"JWT","kid":"ML-DSA-44-2026"}
-  header (base64url)    : eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtNDQtMjAyNiJ9
-  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTM3MzF9  (192 chars)
-  signature (base64url) : 16UTl33FnIfQUznIymXYS58MqaelGor04DrJaQqp…AAAAAAA0cLkE  (3,227 chars)
+  header (decoded)      : {"alg":"ML-DSA-44","typ":"at+jwt","kid":"ML-DSA-44-2026"}
+  header (base64url)    : eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtNDQtMjAyNiJ9
+  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTg2NzR9  (192 chars)
+  signature (base64url) : RvkkdGJcj1Ubk3CiX3ACWqwlc7QtknLflr4gJFdx…AAAAAAA4aLDo  (3,227 chars)
   signature bytes       : 2,420 B
-  full token            : eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtNDQtMjAyNi…AAAAAAAAAAAAAAAAAAA0cLkE  (3,493 chars)
-  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796893731
+  full token            : eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtNDQtMj…AAAAAAAAAAAAAAAAAAA4aLDo  (3,497 chars)
+  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796898674
 
   [ML-DSA-65]
-  header (decoded)      : {"alg":"ML-DSA-65","typ":"JWT","kid":"ML-DSA-65-2026"}
-  header (base64url)    : eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtNjUtMjAyNiJ9
-  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTM3MzF9  (192 chars)
-  signature (base64url) : sxH5VkOdlStXF9vBc9mQMr_a4QLYFgFRNB2_u-Zb…AAAACBEYISct  (4,412 chars)
+  header (decoded)      : {"alg":"ML-DSA-65","typ":"at+jwt","kid":"ML-DSA-65-2026"}
+  header (base64url)    : eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtNjUtMjAyNiJ9
+  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTg2NzR9  (192 chars)
+  signature (base64url) : h_VW4-MiWlkyY04ZWz8m48e-t9yOq5cdODSCB9sb…AAAACQ4UGCMo  (4,412 chars)
   signature bytes       : 3,309 B
-  full token            : eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtNjUtMjAyNi…09YAAAAAAAAAAAAACBEYISct  (4,678 chars)
-  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796893731
+  full token            : eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtNjUtMj…AAAAAAAAAAAAAAAACQ4UGCMo  (4,682 chars)
+  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796898674
 
   [ML-DSA-87]
-  header (decoded)      : {"alg":"ML-DSA-87","typ":"JWT","kid":"ML-DSA-87-2026"}
-  header (base64url)    : eyJhbGciOiJNTC1EU0EtODciLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtODctMjAyNiJ9
-  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTM3MzF9  (192 chars)
-  signature (base64url) : uaK8YIw6LCvlTI_Oe2W6lZIjYXctEpSIBAVUhsKL…ADCg4VHiUrNQ  (6,170 chars)
+  header (decoded)      : {"alg":"ML-DSA-87","typ":"at+jwt","kid":"ML-DSA-87-2026"}
+  header (base64url)    : eyJhbGciOiJNTC1EU0EtODciLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtODctMjAyNiJ9
+  payload (base64url)   : eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5j…OTY4OTg2NzR9  (192 chars)
+  signature (base64url) : RZalIQ4S-3RKvPFS0QqTWWhctLGujtxS0HxoWgfY…AJEhceKzU-SA  (6,170 chars)
   signature bytes       : 4,627 B
-  full token            : eyJhbGciOiJNTC1EU0EtODciLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtODctMjAyNi…AAAAAAAAAAAAADCg4VHiUrNQ  (6,436 chars)
-  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796893731
+  full token            : eyJhbGciOiJNTC1EU0EtODciLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtODctMj…OansrR4PcAAAAJEhceKzU-SA  (6,440 chars)
+  verifyJwt() -> claims : sub=user_8f14e45f, scope="orders:read orders:write", exp=1796898674
 
 --- Complete ES256 token (classical, for reference) ---
-  eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkVTMjU2LTIwMjYifQ.eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20iLCJzdWIiOiJ1c2VyXzhmMTRlNDVmIiwiYXVkIjoib3JkZXJzLWFwaSIsInNjb3BlIjoib3JkZXJzOnJlYWQgb3JkZXJzOndyaXRlIiwiaWF0IjoxNzk2ODkyODMxLCJleHAiOjE3OTY4OTM3MzF9.WrG-EPojz4vqHSj73v5JRpABP9T3Gj4gJKQyFkznW5k45F5gNhZToB9nbZtHRIe2TfJX4qV3XJifBQqp8qLoWA
+  eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6IkVTMjU2LTIwMjYifQ.eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20iLCJzdWIiOiJ1c2VyXzhmMTRlNDVmIiwiYXVkIjoib3JkZXJzLWFwaSIsInNjb3BlIjoib3JkZXJzOnJlYWQgb3JkZXJzOndyaXRlIiwiaWF0IjoxNzk2ODk3Nzc0LCJleHAiOjE3OTY4OTg2NzR9.5MuKeL2CqkadY-zvc0dAe39rfBgttp7tUjU6ZOB05Tnudk4qVfFioSLT7DYVcYFwoRpZA7upHm0uDTTQHepEsQ
 
 --- Complete ML-DSA-44 token (post-quantum) — paste into jwt.io to see header/payload ---
-  eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJKV1QiLCJraWQiOiJNTC1EU0EtNDQtMjAyNiJ9.eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20iLCJzdWIiOiJ1c2VyXzhmMTRlNDVmIiwiYXVkIjoib3JkZXJzLWFwaSIsInNjb3BlIjoib3JkZXJzOnJlYWQgb3JkZXJzOndyaXRlIiwiaWF0IjoxNzk2ODkyODMxLCJleHAiOjE3OTY4OTM3MzF9.16UTl33FnIfQUznIymXYS58MqaelGor04DrJaQqp-p47CVCq7b-ELB4A-v0wEikeMMYkiqq-58UNq36wdYQKDYkcnAdFArGXZG7uEkwA5Q9zClR6PoIivhSN0NvsC2TJrcnQZ5d_9PHAFo1w8icqR3lXGUXUbem4kIUBRyoA4ldN83cg6SzgF3L9VT492uzRG9w2sb879EosG5eST5S3q8MN21ZwZKbZnyhBuGvG8zYltno1IcBbpoCA0eVZWroLewfVxr-xXV1GTLt9kpyBy74u95o4xlMQWzw0ooMJp2tIeerX01N98mGqIvQzcy-OD2htzEX5oHhLxvWDxhexDIo4icC8LRO3rl1oGCcbYX6nR_4hmxiEVymTii6L2ftWAJD0Avr4eZW9jJf5B0UK0WHnr2oj04FMPKUBIrbTNkd7RbVjU6sjLIJbtj4ybtj_SE9XaBmGj-Y9IbJ0f_v4Iq-ODpnKJZeuXUkYdE1w56ZV3FAMeJWSPHYk2mF4Et8zXzFKbCAud9XUSSx1BiOMc3pxSz3FxOJCX5xpir2EvKSVQXDCWqRxMarauN7UhXSCtNrFJAmjvK4ScouYT9wXZe3zfO_LSTqcaRfeg6YtAIOdnf2LLW2qHMuDso6SNTAbJFL9qA6s_NkgtDF7PFzIKgX7g4-Nm219S4RzhAork_2HhYAFR-sbm_0Iw6_yKUnBicW4I204zhsQ_eSopM1scTHiZR54wevr6gzkrmJqD_yL9I165UtldP93fxwIaQJkYZA5xW8gQrbCzByZCSLSyLL8sYGPNbkYJgpnp8FJy9Uj3JN9AJ9CDWn_obbokfR3fVuyQM-k6zbrMrUqJej3ImST26ANzSpcOXBsngzs87tM2RRAuCqPArddSQoTu08y5itqgpQhZOYzBHy3UDR4w2goC7GlETCewyif1YdHGwdNmD1ypu0VAAen1iGXBlmAy7z3kfQcQG7psV8TltDzF_OD4Eh0Wop8MZzhiuZmfzl_nNGiMzn6Do2ZxVWDGoqmW4Izy8R_lt3gJJcGIidVLaCuD0xvsWru5zSl_OrmqAH2sFN-BUXuD6SUU1qPSMgnNjhif8TpXpsKRVbXGOEwfSRd11k_sDNQYMLQnt4BqYRRmXjOMNMBNKo2Qx_WbdsF_-gxShXkSccdVmG0LskIjgKvkTM1dvoEIuqvjO6Z5EuzEHXHNyKxHkm3PcByWFbbleOSces2sCQXkPKn2bfMRTcnYZHAm3p6Ko_TdQ2NOStUr7Ou2ThXgZlGHumR6gPj_Y1IwRupoi_cdjX-6sLUP22i37QQ4gagn0rFhgMZVrdl7X-fZ2vwtQDCHQ8zfScKHIuPUpaAt0Ze1dCXPhvO1qyusUhLZmjL-zS-91j62yCC11YoBJhpdRyr0TMQNPXhmuKqdsN5AXXpS7Q0Myap4AG9oe_GQt_SH4gjJIFTkkQ5TAVD39x4W35DsYz15D6qwfntGSAoj9A6IRxZel2fHTO4XaKiDqTvVHAODbF9oHjD-nsyH7eyZ-vppos7lfCfqhR6qaLKPftk9lwQ2-IHCyWJhs-_RP9DGN-F5SYeFmOwPspr73-3nzHDkuNXcgG7kgGFegTUn6WDsHE_RfUmfoKD4SXgSsUSyLCKdvSrK5170yDzXhpxuK3Au_Gi10sWtkOM99JVa0kui5Y-x7OwPYfhpfBPg9iDWd8BBRRWafosv_fYohHcbtQU9ly8GjHIpXTn_vFHl7W30yfPV3elbdSZKfZPNO97EosxfpBWGqTS_-a26_5OoWJSWt9I6Su6_OhEmq7g96LLDAZtanuNnOdtNopb4Jbhz9BhyTrMysbsbIvkLQIP4HnhJFDrafx2i4FenPQkWOqdTQDGrWcO44UUFFacOGvyhg__N7mJFmv4aNX-toUrA7XppQTkVm1v57zOw02wwK97TK6QtT5IMp4c3gxql9xTtclBg0z8XH9zKgBCfNgxvimWTVRwEMdfQxzjo-yMc1bCvhJ0Gm5LKUjlHKLb14sGi_Sg-o5CdFbndPybQCEZe8pUpmBZoE0lcV7P4mIwO7ayt1hjN4RmrsH__ZkdxLh3nkqcsZP61_Jb5aFgT18Pth273fh6VAsuyyKBsGB11TwFF2jKoVlpA3reVaokcVATtpSJSC_6A3XTroOpv9OZzIuaEUrkIvcnb8bLBXnURG_ltJzvhNFunBJtemncWisUMXoT61XgPisqXH1nTR1w00tlx3PHEgO8-6B8wzJUWfzPOwPP1H4W30PHjBLkq6yc7vEZyMgqRuzc2x_XOI7ByluTzcemGCzQOdToIVxWZvOy63FDOOQLbbGd1Ynf9Rj-LMTMv8YcjuKQQfvGhARMIvjyZVeTbNpPY8Cs5RG6v9fJgqCwGN8d8Trqvtp5cXfXE446Mp-intuXUCgNypX06S3pb6uArkke7ItSuLxBMVyuSApZU8tJJnPy6WMJA6eKFD-K-aaeroCo64srlfWMfMrHwHZgi6wxsEWC4DP-ILY3I3TgqsqkjimwB2wF6KgStUcI7j0isjP2A7y83cUVO09xU98tdoijfxSMXGHCRfEJi_M5p-6Csa3lu2P1uQUAklkXHlC2RQl_bZjb1j7yP1ztbZpWHOFyAzABnXCZWMoALoVDVsyTbSKpeeR7w0bC9e1wkOB45o4gzr7BspwUVeFP3LUvseI_7T1bB-j00EflWf4FF8125K8smGsRS3JjdpO_Kr64B3iZuxIedHl1mwYZOG2guFy1zjkbxBCQ5hE7BsLakv0nEJ_Y-LyoBS6f6rFzmjcH1O9VIPfadYgi1rbr0wehsJpq9ebDTNJ1L_Jw2wpjvCGTVcEn5dLRlHlqQ_0kb__BA1GFF6unjqL2zBR8wB__DVTOdgB0-0IKOOUj7K9zDTYuHWXSSdGhQloeBU35soWq_g0jUqtLeb5yMrEZ24SAmiWv335mr6iXjRaDdkmsTFnmIum7F5Pn6az8OqtKve2pe4YIkFg0vvP5wcDKAu3kvo9N9Cr2iA5cZcL5cWwnQiU4Z4MPv9NZdgNRY7zBCbHwzBPU0vP-05XI-xaIy7VNm9gt4aLjr0--2cfD0vCz1fGrdnN6Z72oQdLyaDIXTe6SpSYPHFBkiJKprbO0vOz3HUtmdnuMl6Wnrbjn7O_8Ax0jND1KT3KNj5GytcbP5-77EjdKaX6BjpGVnJ60vNfZ2uLm8QAAAAAAAAAAAAAAAAAAAA0cLkE
+  eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJhdCtqd3QiLCJraWQiOiJNTC1EU0EtNDQtMjAyNiJ9.eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20iLCJzdWIiOiJ1c2VyXzhmMTRlNDVmIiwiYXVkIjoib3JkZXJzLWFwaSIsInNjb3BlIjoib3JkZXJzOnJlYWQgb3JkZXJzOndyaXRlIiwiaWF0IjoxNzk2ODk3Nzc0LCJleHAiOjE3OTY4OTg2NzR9.RvkkdGJcj1Ubk3CiX3ACWqwlc7QtknLflr4gJFdx90c2DFhh8T2HhiPzIImBAjbNBqPkK5kTnMnZs8K44E9bZstb1p94q0Wpw6qWvHIFyU9gLYW8LhioO-vix0Dx1diDGBf9j62_VfTlqq4j4FUdyrufrCVlOZrXtQgCSuI9l7Fociy5tBe7ZHIU96MCjK-0HZYKRQ6oLhzQor4im2Ef4bWHgatpU2hYTSjfulIW4HS7CCnDdxA5K91vM3kqdusSa8RKvHo2jhNowU1V2N5tjkcGDJeaOdlCTXKMnylZtJAqFMLbGovflkmlTL_CAd6MSF7ea21JO8lIOS117uVOollaqnIlMpWpWvrdKU-fX-edGuFZJwCZdkNZyjqaRAncOUlTvZnfp9ITmfI1tkuXjvYDKgXRywMHZdwOm6Cqf4WWnaepED9P6EwlQSibSCq73tVn87bG8oR3glcAuNViIlDnCuRsz0TlrJlEF3l6l1EXjgYQ6uUmnPfot0YjW2LJgbDMqntBFYcpAeorDt9UXylYbwCHvY-OT3vqBCHOqLWmFMqU_KWZEbXMB-cVKhZTrP1I1dpx_a7GOcmDi36SONBTMd_xY0C6lBPT-wRjO7p9G-zui0lpA8zK2khzIVESaBu9UmtjpGzJcanDNaLVETYjlBaUorGMVb5IFKukPm04qBoyfuEtrqbOACnx_WxhEYrIycFBAmM4YQo3gtO7RxO65YPqCxVEbX9Tsljd71KyVciYMSFwxiAncQaB9uJeuj-lKZauGL_se7zwHQqRWY2LeeHWt8U07t-TQ8m6H--3-fMTjw-a7wuYCPEteCm39fbYA7e7gnA17vDgb1lI6z_JU0eh0y9s3MPYgmg8aaND5AI5K0EK6qOgir5GTnNxHTtBKpa_XICPnrqVVb9dQdgcKAZtG8RLB8gNVTw8byDDXfxne2GXRpzsHDiAmWWwcYIjLd_VIVkrVKcXH6dPGYr6-CPNhAXEnHx1GS52Waek2G1lTUG1MnkYnMujv6xaYyAYqRCbEtOj82ddFQQitUYYcZeBLdUY0ZIiV1BCwzQ4BNJIy8t9gUi6uzD2OONqBTVsJLxu1xRIMeyczdJBjhp9TNhPXEdaB_Nkq-ckeBkYWlJgl253M9KuIoA0bcN6CuiMWBpPaLqYL8P3uFnxBPxlCE8zDL6oPBT_oN-YoaJH8Q-tZHH8NSl4PMoyOwPuk9Zgdx1GIBIUd84kLdqMqtRlbLeknDJ63tpc2URSVZVFBrNOZW84lbhcAeCQJBqd_T8n5vnI_Q9KnX2yEaS9w9JpmAc_VJAwdp5O0OPs_fLI4DMrb61_TBhBbvbpvFC7X241o0j8SU7lAc-tDdps2TPkgjZS1ry5thaUw3yww2_Chi0LJcUzPQUqEIx6Km3__1-0aQyaaoxpBaIy1qrxYHPsOE7l2Lpu66IxYbIbT5G1gHVVGMkHJVUfIWsbqzc8Mm124wdvpUJsXUanaVMegQKLt2vGwLoGGBpnBirrf9yuOJEGKo4zWi618VXR6kVObNYcgpkz4u7mf_YlXWTdXqtSjFWIvHw7VeWNSooaLCkczE_jGEudmxLexPBq4Ms9iZzhaE5bFMct2gjMGr2zMKiICcTQFYyGRP9JkcZbNu2a53IIn-NFjKKssO9acxvPAM1Bq19UhJarsd0qdWxyOEyIru4xumz4R21ftd9ZgBQX_2ZA-49RuPHTa3Tv9TwTrTN9M71vDiPmuT5DtFsdIg41Qgn3oQT8pPwgQiFBAnY43PZ7a-uMpmYq5RwiKK1cqbC5LeioDGSXEhK0p_p2YmWMm2_jjQtmEEkxwyKlWM6erHasQKiTYEU6jsy4O1zNm78vBrqyjby9pqVDIYif0undHFI0UCKc38iIq_PkFOwoFESu1ICVHvkzLJjXrDMMtZbPzibhq2sMOwGcc0HqOuac5gaYpcePe0WjPEpR095_ZE60Rq9vy7n5kCC9KCHXx9QMIKs9nGUWP4d_BUjv_knsg6Lb1rVT9mHDKbJ23KoeZflK1YGCy1TQebi67l8vIYvJjaZ6yGYwmU61pAqFv47tWqrGuwX0z5pxVwbgjETUpZaDFYVYpqQUS5dFsMA27K1kILab4opbr3xtMtAlNE0YojsvgXJpTDgZtyb7FhjgP1OvWuC_krFLQoO3zZomcgBMcY_OYQWKG-ttselVxj9BLFGjpwx6WBgVBBS4KfS7c4AluXyRj8cmAPB4lcj2zJFBFicybRO7A5geyulO4pO5dXlSuQUSU5oYz0yEgwcbanZE9tobB8Gum4FUEjLu_G1cXr1izbeYOwOZCxgm3TNSDwCIUODi280vFTxaKhSS83ZSJptJsCRNKTid4jcdKOquIeEgZVp2Oj0QDtDigF-yCc-v2gN7qYH1g5nY9_CDR6PTqEwteGdfzim8IDnRlINhsRNAORRQyjKRjNefcXAbt9R21VIYch9oguSNgiNanpcPMbKdPwhZjia94amK7GSZN0z80y8Xwb7ZQYDAowTdbTJQFeq6Y8CGcHhx7s33sSCBwfnlYytdCdZ83Fa_WB9_01msiD8uS5Y2AQFHeSdTfKg3lCuNM_waxFeY4MuCyai5tlrGh_VXjKtjb08_s2fPX-ED25ig1dleOjs1Lv9Bft-wWl-kAJZUFUAa6890F1DHAdyRPwNG6DVJIx0IOyZn_UV8-UJzSY0tGa3kFo2WLIlf3iUlSFImzMez-VYGV2F7ynfD89MpeUM_9xyvvRvlDcgnPdIVqjhvo082CohcCTdKHwe0bmtZNcpIk0_brj2rBBF-HhhtD1DH1YB4Gh2YYelF8UlvqgKNExdCkua_FkB2uWpTrdTgsISHaTwpbnjWVQ9ZJSfzy_2kqqrYGSdvWNS_TferzZZs5vuUzdc_y6Tm7BmJGgT4uwQngA-Tm4Vi59KtAIzeXacc2cgboCCyM9k0E-dsIZoWL1Cbtst8lJ5OOA8U7rctTEQ6x32HGZ6z3PudEwyvm0D7c1So7oF6rHkZ4K_WmYlI8vfqiEt-ooEjOSYGDEhWaFEHA5Tjt9HmSLGDYm-WH97Yr0Z65GOMO3R7AZBx1ZFkd8k9cAs8H-ALZRHVIVd5d9U8ss0ABB44QFyGkpvG2uHp7gIbHzxAUGd6oK3K_gwPGjE5U1VWV3J5fYKDl-Xq8wESMj9DeoKSsLfB1O7_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4aLDo
 
---- JWKS entry for an ML-DSA key (draft-ietf-cose-dilithium: kty "AKP") ---
-  {"kty":"AKP","alg":"ML-DSA-65","pub":"6TX_jgNPWw7FvscGhfjUnZ8-…(2603 chars)","kid":"ML-DSA-65-2026","use":"sig"}
+--- JWKS entry for an ML-DSA key (RFC 9964: kty "AKP") ---
+  {"kty":"AKP","alg":"ML-DSA-65","pub":"vVMBixcObpu5K76-dI9i_G9Y…(2603 chars)","kid":"ML-DSA-65-2026","use":"sig"}
   (vs ES256 JWK "x"+"y" ≈ 86 chars total)
 
 --- Zero-downtime migration: ES256 -> ML-DSA-65 ---
@@ -340,15 +351,28 @@ ML-DSA-87 | yes             | 6,436 B      | NO (6492 B)
   ✔ API already accepts ML-DSA-65 tokens
   Step 2: once every API runs the new code, issuer flips to ML-DSA-65.
   Step 3: after max token lifetime (exp) passes, drop the ES256 key from JWKS.
-  ✔ old ES256 token rejected after cut-over (unknown kid "ES256-2026")
+  ✔ rejected: old ES256 token after cut-over  ->  "unknown kid "ES256-2026""
 
---- Algorithm pinning (defence against alg-confusion / downgrade) ---
-  ✔ token claiming HS256 with the ML-DSA kid is rejected (alg mismatch: key pinned to ML-DSA-65, token says HS256)
+--- The verifier rejects bad tokens (RFC 7515 / 7519 / 8725 checks) ---
+  ✔ rejected: HS256 token signed with the ML-DSA public key (alg confusion)  ->  "alg mismatch: key pinned to ML-DSA-65, token says HS256"
+  ✔ rejected: token for another API (aud)  ->  "token not meant for audience "orders-api""
+  ✔ rejected: token from another issuer (iss)  ->  "wrong issuer "https://evil.example""
+  ✔ rejected: expired token (exp in the past)  ->  "expired"
+  ✔ rejected: token without exp  ->  "missing or non-numeric exp"
+  ✔ rejected: token with string exp  ->  "missing or non-numeric exp"
+  ✔ rejected: token not valid yet (nbf in the future)  ->  "not yet valid (nbf)"
+  ✔ rejected: ID token used as access token (typ)  ->  "unexpected typ "JWT""
+  ✔ rejected: unknown critical header (crit)  ->  "unsupported critical header (crit)"
+  ✔ rejected: extra segment appended  ->  "malformed token"
+  ✔ rejected: junk characters appended  ->  "malformed token"
+  ✔ rejected: ML-DSA-44 key misconfigured as ML-DSA-65  ->  "key is ml-dsa-44, algorithm needs ml-dsa-65"
+  ✔ and the genuine token still verifies
 
 Takeaways:
   • ML-DSA-44 is the pragmatic choice for tokens in cookies; ML-DSA-65 tokens (~4.6 KB) no longer
     fit a single 4 KB cookie — use the Authorization header, or opaque session ids + server lookup.
-  • Pin each kid to one alg and keep a registry => adding a PQ alg is configuration, not a rewrite.
+  • Pin each kid to one alg, check the key really has that type, and keep a registry => adding a
+    PQ alg is configuration, not a rewrite. Always validate iss, aud, exp, nbf, typ and crit.
   • Short-lived tokens make signature migration easy: there's no "harvest now" risk for signatures,
     so this can follow your key-exchange (TLS) migration, but long-lived roots/keys should go first.
   • For belt-and-braces during the transition, IETF is standardising composite ML-DSA+ECDSA JOSE
@@ -373,13 +397,13 @@ Encrypt-to-recipient: plaintext -> stored envelope -> decrypted plaintext for ea
 
 --- DHKEM-X25519 ---
   seal(recipientPublicKey, plaintext, aad) produces:
-    recipient public key : 5224eb67e0b6dcc89aa53c58efe2d7ed8341b57afec8641e515c968c0c523e4d  (32 B)
-    kem ciphertext       : bc1f8d2923b812d5d533b9f15527255598bf1f5dbcfd0590121897c3daada650  (32 B)
-    iv (nonce)           : 3857bfdc44641879fde19368  (12 B)
-    AES-GCM ciphertext   : 63dd6606e9a4d0889e262a9cb0f30b916db78aafdf7f56a8…aded7b5a2936c080  (65 B)
-    GCM tag              : 08113065f1ef450c524432d55ee4dbe5  (16 B)
+    recipient public key : b7739f0f14dfaad9f3185caddc2b4ecd81ca48109fb7d6784abc0fde669c3f74  (32 B)
+    kem ciphertext       : 61002927487de581c6ed81607eca761e95377d1e4b6ca7eeb717bb231023960b  (32 B)
+    iv (nonce)           : 1c4e9f0af340a9d2b266ce9c  (12 B)
+    AES-GCM ciphertext   : 5ba61eea17e5317248be59cc80f8bbe9000d1163864cfe0b…3be41bed43cefa6b  (65 B)
+    GCM tag              : b2b41b2ca858fd5a92890a1da2d4e3b8  (16 B)
   stored envelope (JSON, base64url fields):
-    {"suite":"DHKEM-X25519","kem_ct":"vB-NKSO4EtXVM7nxVSclVZi_H128_QWQEhiXw9qtplA","iv":"OFe_3ERkGHn94ZNo","ct":"Y91mBumk0IieJiqcsPMLkW23iq_ff1aos5rmJRHR3…9Nq1iDIbuFer9nQLre17Wik2wIA","tag":"CBEwZfHvRQxSRDLVXuTb5Q"}  (229 chars)
+    {"suite":"DHKEM-X25519","kem_ct":"YQApJ0h95YHG7YFgfsp2HpU3fR5LbKfutxe7IxAjlgs","iv":"HE6fCvNAqdKyZs6c","ct":"W6Ye6hflMXJIvlnMgPi76QANEWOGTP4LQZ9VhXjHH…SXgxIqYDMZTLvR9LO-Qb7UPO-ms","tag":"srQbLKhY_VqSiQodotTjuA"}  (229 chars)
   open(recipientPrivateKey, envelope, aad) returns:
     {"patientId":"P-7781","diagnosis":"redacted","ssn":"***-**-1234"}
   ✔ recipient decrypts the record
@@ -389,13 +413,13 @@ Encrypt-to-recipient: plaintext -> stored envelope -> decrypted plaintext for ea
 
 --- ML-KEM-768 ---
   seal(recipientPublicKey, plaintext, aad) produces:
-    recipient public key : c93a84bff4b5c8f9b94e17709ab36aba318f0cf62f97b51d…4bc4cd361c9a4e7e  (1,184 B)
-    kem ciphertext       : 64a2a2c4cef447b16bc8ddd20c53e3268fbeb52708a24956…b37dde21378b538f  (1,088 B)
-    iv (nonce)           : f69ede5d09cddadd0acb895e  (12 B)
-    AES-GCM ciphertext   : 11cfb4cf35463a91e4abcc1e5301de18055741ae376bb9fe…22867140ce88154c  (65 B)
-    GCM tag              : 8ddb7b7547ee749af79be5298ac3db1e  (16 B)
+    recipient public key : e1c291b677cd00f954f97a3c13ca92f389a7be4780375781…9a0dc918aaf45cef  (1,184 B)
+    kem ciphertext       : 1abc653e9aed44d8a22c11e8005578d4230e9f4e7aa44274…bab4cac236a2500a  (1,088 B)
+    iv (nonce)           : d8a79ee643ac37ed46ff02fe  (12 B)
+    AES-GCM ciphertext   : b9d4096dc1310a7e165b98cd8f90ffb9cc34c1d4e11e3ce5…fd9bf1d43d46e89f  (65 B)
+    GCM tag              : 762893f4805c5e055f0b1cc46e88295b  (16 B)
   stored envelope (JSON, base64url fields):
-    {"suite":"ML-KEM-768","kem_ct":"ZKKixM70R7FryN3SDFPjJo--tScIoklW-qzdTkTBCqDB1-uXJtMObvF2Hx0J7NaLx_zJ5FAFtnz_Aybglgm39ZjQG3xiG_C62WPONGkXzV55OhT7W83u3J…iTnkj_4rn_U2xwj0IoZxQM6IFUw","tag":"jdt7dUfudJr3m-UpisPbHg"}  (1,635 chars)
+    {"suite":"ML-KEM-768","kem_ct":"GrxlPprtRNiiLBHoAFV41CMOn056pEJ0oWgmXRFUie_ZQpPO-E5iNgOlAHj5OVjfYCqNBJ3X3Tf8cAuxoynof8uwyz37kTMAdcwVwotJlRvPLEoncLcC7L…7HnSVjGdAoeJ7GOn_Zvx1D1G6J8","tag":"diiT9IBcXgVfCxzEbogpWw"}  (1,635 chars)
   open(recipientPrivateKey, envelope, aad) returns:
     {"patientId":"P-7781","diagnosis":"redacted","ssn":"***-**-1234"}
   ✔ recipient decrypts the record
@@ -405,13 +429,13 @@ Encrypt-to-recipient: plaintext -> stored envelope -> decrypted plaintext for ea
 
 --- Hybrid-X25519+ML-KEM-768 ---
   seal(recipientPublicKey, plaintext, aad) produces:
-    recipient public key : c048cb7f861e1a0c1f4ff194a15b73088a3076b30d37b11e…ade25e9c82687a05  (1,216 B)
-    kem ciphertext       : afee99b7486594d37c2cea3dda365f736d4a50bb9bc48d9f…3bcc0f85af42ef62  (1,120 B)
-    iv (nonce)           : dab1dfd79bc8b6cacd6a5ccd  (12 B)
-    AES-GCM ciphertext   : b824a6e91e318d1f2ed8261c06b374a757a96841599d3aa9…4feefcfde6e07988  (65 B)
-    GCM tag              : 36bd8705c4cd7ea763b9a11a3d0e77c2  (16 B)
+    recipient public key : c465b741ca73c2b878aa810dcd240a9248bfd8ba7b722989…13a287607841fc44  (1,216 B)
+    kem ciphertext       : 157e9f7bb50693a93148625ab1759a0ffd1dcee59e931082…2692262c7023497f  (1,120 B)
+    iv (nonce)           : 878ab84a1249f2d1eb6a5aab  (12 B)
+    AES-GCM ciphertext   : e80392cb0bbf490663000a7d2057077dbb4cd1c951c1fb5b…0b2aab25a86389aa  (65 B)
+    GCM tag              : a066576c26fe3f41c60ae1e7cec8a998  (16 B)
   stored envelope (JSON, base64url fields):
-    {"suite":"Hybrid-X25519+ML-KEM-768","kem_ct":"r-6Zt0hllNN8LOo92jZfc21KULubxI2fLa7ySoZT2ctpHHWa9EPLoE3AtMk6N0n9U4a-cJg0puM3-Ej8-mEIuX1-_hM4nFcSV3MNfFo9…Z4mYFgyeFleh_xosT-78_ebgeYg","tag":"Nr2HBcTNfqdjuaEaPQ53wg"}  (1,692 chars)
+    {"suite":"Hybrid-X25519+ML-KEM-768","kem_ct":"FX6fe7UGk6kxSGJasXWaD_0dzuWekxCCac3tIAoQBYbPIuKbP5GjNwe_e0eLFR2aZedwajSx_kCnjdFt2IGP1H43zd8pUeWVyfPwb578…MRzk231SBNaua7SpCyqrJahjiao","tag":"oGZXbCb-P0HGCuHnzsipmA"}  (1,692 chars)
   open(recipientPrivateKey, envelope, aad) returns:
     {"patientId":"P-7781","diagnosis":"redacted","ssn":"***-**-1234"}
   ✔ recipient decrypts the record
@@ -445,49 +469,89 @@ HTTPS: one real request per client, negotiated key exchange and handshake bytes.
 =============================================================
   05 — HTTPS: classical vs hybrid post-quantum key exchange
 =============================================================
-Server on https://localhost:46257  (ecdhCurve: "X25519MLKEM768:X25519:P-256")
+PQ-ready server, ecdhCurve: "X25519MLKEM768/X25519:P-256"
 
---- Step-by-step: one HTTPS request per client ---
+--- Step-by-step: one HTTPS request per client (PQ-ready server) ---
 
   [legacy client (X25519 only)]
-  client offers groups : X25519
-  negotiated           : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519
-  server certificate   : CN=localhost | key: ec prime256v1 (classical)
-  handshake bytes      : client sent 352 B, received 767 B
-  request (encrypted)  : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
-  response             : HTTP/1.1 200 OK  body={"message":"hello from a PQ-ready server","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
+  client ecdhCurve    : X25519
+  key shares sent     : X25519(32 B)
+  HelloRetryRequest   : no
+  negotiated          : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519
+  server certificate  : CN=localhost | key: ec prime256v1 (classical)
+  handshake bytes     : client sent 352 B, received 768 B
+  request (encrypted) : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
+  response            : HTTP/1.1 200 OK  body={"message":"hello over TLS","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
 
   [PQ client (X25519MLKEM768 only)]
-  client offers groups : X25519MLKEM768
-  negotiated           : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519MLKEM768
-  server certificate   : CN=localhost | key: ec prime256v1 (classical)
-  handshake bytes      : client sent 1,528 B, received 1,844 B
-  request (encrypted)  : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
-  response             : HTTP/1.1 200 OK  body={"message":"hello from a PQ-ready server","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
+  client ecdhCurve    : X25519MLKEM768
+  key shares sent     : X25519MLKEM768(1216 B)
+  HelloRetryRequest   : no
+  negotiated          : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519MLKEM768
+  server certificate  : CN=localhost | key: ec prime256v1 (classical)
+  handshake bytes     : client sent 1,528 B, received 1,845 B
+  request (encrypted) : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
+  response            : HTTP/1.1 200 OK  body={"message":"hello over TLS","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
+
+  [PQ-capable, classical share first]
+  client ecdhCurve    : X25519:X25519MLKEM768
+  key shares sent     : X25519(32 B)  ->  X25519MLKEM768(1216 B)
+  HelloRetryRequest   : YES (+1 RTT)
+  negotiated          : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519MLKEM768
+  server certificate  : CN=localhost | key: ec prime256v1 (classical)
+  handshake bytes     : client sent 1,898 B, received 1,937 B
+  request (encrypted) : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
+  response            : HTTP/1.1 200 OK  body={"message":"hello over TLS","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
+  ✔ server upgrades a PQ-capable client to the hybrid even when its first share is X25519
 
   [Node default groups]
-  client offers groups : (Node/OpenSSL default list)
-  negotiated           : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519MLKEM768
-  server certificate   : CN=localhost | key: ec prime256v1 (classical)
-  handshake bytes      : client sent 1,586 B, received 1,844 B
-  request (encrypted)  : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
-  response             : HTTP/1.1 200 OK  body={"message":"hello from a PQ-ready server","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
+  client ecdhCurve    : (Node/OpenSSL default list)
+  key shares sent     : X25519MLKEM768(1216 B) + X25519(32 B)
+  HelloRetryRequest   : no
+  negotiated          : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519MLKEM768
+  server certificate  : CN=localhost | key: ec prime256v1 (classical)
+  handshake bytes     : client sent 1,586 B, received 1,845 B
+  request (encrypted) : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
+  response            : HTTP/1.1 200 OK  body={"message":"hello over TLS","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
 
---- Summary ---
-client                          | negotiated group | quantum-safe kx | handshake bytes -> | handshake bytes <- | request time
---------------------------------|------------------|-----------------|--------------------|--------------------|-------------
-legacy client (X25519 only)     | X25519           | NO              | 352 B              | 767 B              | 3.1 ms      
-PQ client (X25519MLKEM768 only) | X25519MLKEM768   | yes             | 1,528 B            | 1,844 B            | 3.2 ms      
-Node default groups             | X25519MLKEM768   | yes             | 1,586 B            | 1,844 B            | 2.7 ms      
+  [recommended explicit setting]
+  client ecdhCurve    : *X25519MLKEM768:*X25519
+  key shares sent     : X25519MLKEM768(1216 B) + X25519(32 B)
+  HelloRetryRequest   : no
+  negotiated          : TLSv1.3, TLS_AES_256_GCM_SHA384, key exchange = X25519MLKEM768
+  server certificate  : CN=localhost | key: ec prime256v1 (classical)
+  handshake bytes     : client sent 1,574 B, received 1,846 B
+  request (encrypted) : GET / HTTP/1.1 \r\n Host: localhost \r\n Connection: close
+  response            : HTTP/1.1 200 OK  body={"message":"hello over TLS","tls":"TLSv1.3","cipher":"TLS_AES_256_GCM_SHA384"}
 
---- Probing a server that does NOT support PQ (simulated) ---
-  Client offers X25519MLKEM768:X25519 -> negotiated X25519 (graceful fallback)
+--- Summary (PQ-ready server) ---
+client                            | negotiated group | quantum-safe kx | HRR          | handshake bytes -> | handshake bytes <-
+----------------------------------|------------------|-----------------|--------------|--------------------|-------------------
+legacy client (X25519 only)       | X25519           | NO              | no           | 352 B              | 768 B             
+PQ client (X25519MLKEM768 only)   | X25519MLKEM768   | yes             | no           | 1,528 B            | 1,845 B           
+PQ-capable, classical share first | X25519MLKEM768   | yes             | YES (+1 RTT) | 1,898 B            | 1,937 B           
+Node default groups               | X25519MLKEM768   | yes             | no           | 1,586 B            | 1,845 B           
+recommended explicit setting      | X25519MLKEM768   | yes             | no           | 1,574 B            | 1,846 B           
+
+--- Same clients against a server that does NOT support PQ ---
+  legacy server, ecdhCurve: "X25519:P-256"
+
+client ecdhCurve        | key shares per ClientHello               | negotiated group | HRR          | handshake bytes ->
+------------------------|------------------------------------------|------------------|--------------|-------------------
+X25519MLKEM768:X25519   | X25519MLKEM768(1216 B)  ->  X25519(32 B) | X25519           | YES (+1 RTT) | 1,898 B           
+(default)               | X25519MLKEM768(1216 B) + X25519(32 B)    | X25519           | no           | 1,586 B           
+*X25519MLKEM768:*X25519 | X25519MLKEM768(1216 B) + X25519(32 B)    | X25519           | no           | 1,574 B           
 
 Takeaways:
-  • Turning on PQ TLS in Node: `ecdhCurve: 'X25519MLKEM768:X25519'` on servers and clients.
-    Keep a classical group in the list so old peers still connect (negotiation picks the best common one).
-  • Cost: ~1.1 KB more in the ClientHello and ~1 KB more in the ServerHello, ~no CPU difference.
-    Some old middleboxes choke on ClientHellos > 1 packet — test your proxies / WAFs / LBs.
+  • Clients: keep Node's default, or set `ecdhCurve: '*X25519MLKEM768:*X25519'`. Avoid
+    'X25519MLKEM768:X25519' (no '*'): it sends only the hybrid share, so a classical-only server
+    forces a HelloRetryRequest (one extra round trip), as the last table shows.
+  • Servers: `ecdhCurve: 'X25519MLKEM768/X25519:P-256'` prefers the hybrid even when the client
+    leads with X25519, and still serves classical-only clients.
+  • Cost: the hybrid share adds ~1.2 KB to the ClientHello and ~1.1 KB to the server's reply.
+    Timing on loopback can't show the cost of extra packets/round trips on a real network.
+    Some servers/middleboxes break: Cloudflare saw ~0.34% of connections to origins fail, mostly from
+    large ClientHellos and broken HelloRetryRequest handling (blog.cloudflare.com/pq-2024, tldr.fail).
   • Most of your TLS likely terminates at a CDN/LB/ingress (Cloudflare, AWS ALB/CloudFront, nginx,
     Envoy). Check THEIR PQ support first; the Node-level setting matters for service-to-service
     TLS, outbound calls (fetch/https to 3rd parties), and self-terminated servers.
