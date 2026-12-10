@@ -1,0 +1,27 @@
+{
+  "name": "post-quantum-cryptography",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Side-by-side examples: classical vs post-quantum cryptography for everyday Node.js/TypeScript use cases",
+  "type": "module",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "check-env": "tsx src/check-env.ts",
+    "ex:kex": "tsx src/examples/01-key-exchange.ts",
+    "ex:sign": "tsx src/examples/02-signatures.ts",
+    "ex:jwt": "tsx src/examples/03-jwt.ts",
+    "ex:encrypt": "tsx src/examples/04-hybrid-encryption.ts",
+    "ex:tls": "tsx src/examples/05-tls.ts",
+    "all": "npm run check-env && npm run ex:kex && npm run ex:sign && npm run ex:jwt && npm run ex:encrypt && npm run ex:tls",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "selfsigned": "^5.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
